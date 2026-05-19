@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mp Nobre Productions | Beats & Instrumentais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f12;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1e24 0%, #0f0f12 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff3366;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: #ff3366;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #a0a0a5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-left: 5px solid #ff3366;
+            padding-left: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Grelha de Beats */
+        .beat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .beat-card {
+            background-color: #1e1e24;
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #2d2d35;
+        }
+
+        .beat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.15);
+        }
+
+        .beat-genre {
+            display: inline-block;
+            background-color: #ff3366;
+            color: white;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .beat-title {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .beat-details {
+            color: #a0a0a5;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .buy-btn {
+            display: block;
+            text-align: center;
+            background-color: #34d399;
+            color: #000;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .buy-btn:hover {
+            background-color: #059669;
+            color: #fff;
+        }
+
+        /* Tabela/Cards de Preços e Licenças */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .price-card {
+            background-color: #16161a;
+            border: 1px solid #2d2d35;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: border 0.3s ease;
+        }
+
+        /* Destaque para a Licença Exclusiva */
+        .price-card.exclusive {
+            border: 2px solid #ff3366;
+            background-color: #1e1318;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ff3366;
+            color: white;
+            padding: 3px 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .price-title {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .price-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #34d399;
+            margin-bottom: 20px;
+        }
+
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+            color: #a0a0a5;
+            font-size: 0.95rem;
+        }
+
+        .price-features li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .price-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #34d399;
+            font-weight: bold;
+        }
+
+        /* Redes Sociais e Rodapé */
+        .social-links {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin: 0 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border: 1px solid #2d2d35;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .social-btn:hover {
+            border-color: #ff3366;
+            color: #ff3366;
+            background-color: rgba(255, 51, 102, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e1e24;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Mp Nobre Productions</h1>
+        <p>Instrumentais Profissionais para o Teu Próximo Trabalho</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- SECÇÃO DE BEATS -->
+        <h2 class="section-title">Catálogo de Beats</h2>
+        <div class="beat-grid">
+            
+            <!-- BEAT 1 -->
+            <div class="beat-card">
+                <span class="beat-genre">Trap / Drill</span>
+                <h3 class="beat-title">Midnight Fury</h3>
+                <p class="beat-details">BPM: 140 | Escala: Dom</p>
+                <audio controls src="teu-audio-demo1.mp3"></audio>
+                <a href="#precos" class="buy-btn">Ver Opções de Compra</a>
+            </div>
+
+            <!-- BEAT 2 -->
+            <div class="beat-card">
+                <span class="beat-genre">Boom Bap / Lo-Fi</span>
+                <h3 class="beat-title">Old School Vibes</h3>
+                <p class="beat-details">BPM: 90 | Escala: Lam</p>
+                <audio controls src="teu-audio-demo2.mp3"></audio>
+                <a href="#precos" class="buy-btn">Ver Opções de Compra</a>
+            </div>
+
+            <!-- BEAT 3 -->
+            <div class="beat-card">
+                <span class="beat-genre">Afrobeat / Dancehall</span>
+                <h3 class="beat-title">Summer Breeze</h3>
+                <p class="beat-details">BPM: 105 | Escala: SolM</p>
+                <audio controls src="teu-audio-demo3.mp3"></audio>
+                <a href="#precos" class="buy-btn">Ver Opções de Compra</a>
+            </div>
+
+        </div>
+
+        <!-- SECÇÃO DE PREÇOS / LICENÇAS -->
+        <h2 class="section-title" id="precos">Preços e Licenças</h2>
+        <div class="pricing-grid">
+            
+            <!-- LICENÇA MP3 -->
+            <div class="price-card">
+                <h3 class="price-title">Licença MP3</h3>
+                <div class="price-value">€19.99</div>
+                <ul class="price-features">
+                    <li>Recebes ficheiro MP3 (Alta Qualidade)</li>
+                    <li>Uso para 1 projeto comercial</li>
+                    <li>Até 50.000 Streams (Spotify/Apple Music)</li>
+                    <li>Direitos de Performance Limitados</li>
+                </ul>
+                <a href="TEU_LINK_PAGAMENTO_MP3" class="buy-btn" style="background-color: #2d2d35; color: #fff;">Comprar MP3</a>
+            </div>
+
+            <!-- LICENÇA WAV -->
+            <div class="price-card">
+                <h3 class="price-title">Licença WAV</h3>
+                <div class="price-value">€34.99</div>
+                <ul class="price-features">
+                    <li>Recebes MP3 + WAV (Masterizado)</li>
+                    <li>Uso para 3 projetos comerciais</li>
+                    <li>Até 500.000 Streams</li>
+                    <li>Ideal para gravação profissional em estúdio</li>
+                </ul>
+                <a href="TEU_LINK_PAGAMENTO_WAV" class="buy-btn">Comprar WAV</a>
+            </div>
+
+            <!-- LICENÇA EXCLUSIVA -->
+            <div class="price-card exclusive">
+                <span class="badge">Mais Procurado</span>
+                <h3 class="price-title">Exclusiva</h3>
+                <div class="price-value">€249.99+</div>
+                <ul class="price-features">
+                    <li>O Beat é Teu (retirado do site)</li>
+                    <li>Recebes Trackouts/Stems (pistas separadas)</li>
+                    <li>Streams e Vendas ILIMITADAS</li>
+                    <li>Contrato de exclusividade total</li>
+                </ul>
+                <a href="mailto:teuemail@gmail.com?subject=Interesse em Licença Exclusiva" class="buy-btn" style="background-color: #ff3366; color: #fff;">Contactar para Negociar</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REDES SOCIAIS -->
+    <div class="social-links">
+        <!-- Substitui os '#' pelos links reais dos teus perfis -->
+        <a href="https://instagram.com/mp_nobre" target="_blank" class="social-btn">📸 Instagram</a>
+        <a href="https://youtube.com/@mpnobre" target="_blank" class="social-btn">🎵 YouTube</a>
+        <a href="https://spotify.com/TEU_ARTISTA" target="_blank" class="social-btn">🎧 Spotify</a>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>&copy; 2026 Mp Nobre Productions. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
